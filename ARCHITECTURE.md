@@ -28,7 +28,7 @@ where `volume_i = w_i · h_i · L_eff` (effective board length accounting for ta
 
 For every pair `(i, j)` of board candidates whose bounding rectangles intersect:
 
-$$P_{\text{overlap}} = \lambda_1 \sum_{i < j} A_{ij} \cdot x_i \cdot x_j$$
+$$P_{\text{overlap}} = \lambda_1 \sum_{i \lt j} A_{ij} \cdot x_i \cdot x_j$$
 
 where `A_ij` is the area of intersection (normalized), and `λ₁` is a penalty weight
 set high enough to make any overlapping solution infeasible (typically `λ₁ ≥ 2 · max(price_i)`).
@@ -56,13 +56,13 @@ tolerate knots) and `overlap(i, d)` is the fractional volume intersection.
 
 ### 3.5 Combined QUBO
 
-$$\min Q(\mathbf{x}) = -\sum_i \text{value}_i \cdot x_i + \lambda_1 \sum_{i<j} O_{ij} x_i x_j + \lambda_2 \sum_i B_i x_i + \lambda_3 \sum_i D_i x_i$$
+$$\min Q(\mathbf{x}) = -\sum_i \text{value}_i \cdot x_i + \lambda_1 \sum_{i \lt j} O_{ij} x_i x_j + \lambda_2 \sum_i B_i x_i + \lambda_3 \sum_i D_i x_i$$
 
 ## 4. Ising Hamiltonian Mapping
 
 The QUBO is mapped to an Ising Hamiltonian via the substitution `x_i = (1 - Z_i) / 2`:
 
-$$H = \sum_i h_i Z_i + \sum_{i<j} J_{ij} Z_i Z_j + \text{const}$$
+$$H = \sum_i h_i Z_i + \sum_{i \lt j} J_{ij} Z_i Z_j + \text{const}$$
 
 Coefficients `h_i` and `J_ij` are derived algebraically from the QUBO matrix.
 
